@@ -1,6 +1,6 @@
 # From a farm-equipment problem to a chip layout: Custom AI Chip PoC
 
-> **Fiction notice.** The John Deere, Google and Broadcom relationships, project plan and product design in this document are invented for teaching. They do not represent any real cooperation between these companies.
+> **Fiction notice.** The farm product, project plan and design in this document are invented for teaching, and so is John Deere's part in them. Google and Broadcom do work together on custom chips (Google's TPUs), but nothing here describes that work; their names only illustrate the roles.
 
 ## Vision
 

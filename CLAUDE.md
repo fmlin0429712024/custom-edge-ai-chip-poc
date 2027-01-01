@@ -4,6 +4,9 @@ Start with `docs/1-inception/vision.md`, then `domain/brief.md` (what and why) a
 
 This repo was started from [ai-product-starter](https://github.com/fmlin0429712024/ai-product-starter).
 
+## What the owner is after
+This is an AI PDLC project; the chip is the test case. Keep the project documents textbook-clean: plain, settled content, not notes from conversations. Read the owner's words for intent, use your own judgment and say when you disagree. Only the owner pauses, changes course or stops.
+
 **Two loops.** PDLC asks *is it worth building?* (hypotheses, evals, decisions). SDLC asks *is it built right?* (issues, PRs, CI, review). Don't build what no hypothesis asked for.
 
 ## House rules (from the starter)
@@ -26,7 +29,7 @@ This repo was started from [ai-product-starter](https://github.com/fmlin04297120
 - A change to `rtl/` must not also change `model/`, `vectors/` or `tb/`.
 
 ## Next steps
-1. Owner signs off `domain/spec.md` and hypothesis H1.
+1. Owner reviews `docs/1-inception/prd.md`, `domain/spec.md` and the hypotheses.
 2. Open the H1 issue from the Hypothesis template.
-3. Add a repeatable SKY130 + OpenROAD (or OpenLane) flow and record the baseline area and timing.
+3. Add a repeatable OpenROAD (or OpenLane) flow for timing, place and route and GDSII.
 4. Propose the first variant with one stated hypothesis.

@@ -1,4 +1,4 @@
-.PHONY: test synth
+.PHONY: test synth area
 
 test:
 	python3 model/scorer.py
@@ -8,3 +8,6 @@ test:
 
 synth:
 	yosys -q -p "read_verilog -sv rtl/scorer.sv; synth -top scorer; tee -o /dev/stdout stat"
+
+area:
+	./scripts/area.sh

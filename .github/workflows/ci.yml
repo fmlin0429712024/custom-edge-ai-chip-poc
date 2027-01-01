@@ -27,3 +27,5 @@ jobs:
         run: git diff --exit-code vectors/
       - name: Synthesis
         run: make synth
+      - name: SKY130 cell area
+        run: make area
