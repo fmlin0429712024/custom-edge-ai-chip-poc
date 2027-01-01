@@ -1,6 +1,10 @@
 # Custom Edge AI Chip PoC
 
-An AI-assisted, evidence-driven custom silicon design flow, from a product requirement to a GDSII layout, built on open-source SKY130 and OpenROAD.
+**A stress test of the AI PDLC method: an unfamiliar field, and a product that is a hardware design instead of a software service.**
+
+The method was built on enterprise and healthcare software. Does it still hold when both the field and the deliverable are new? In round one it did. Starting with no chip design experience, and working with AI, the owner went from a product need to a real chip layout, with evidence at every step ([decision log](docs/decisions.md)). The block is very small on purpose: the method is what is being tested, not the chip.
+
+Built with open-source tools: the SKY130 process and OpenROAD.
 
 > **Fictional scenario for learning.** The farm product, its plan and John Deere's part in it are invented. Google and Broadcom do work together on custom chips (Google's TPUs), but nothing here describes that work; their names only illustrate the roles.
 
