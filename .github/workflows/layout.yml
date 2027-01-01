@@ -3,6 +3,8 @@ name: Layout
 on:
   pull_request:
     paths: [rtl/**, pnr/**, scripts/layout.sh, scripts/picture.py, .devcontainer/**, .github/workflows/layout.yml]
+  push:
+    branches: [tmp-picture-check]
   workflow_dispatch:
 
 permissions:
@@ -22,3 +24,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: {name: layout, path: build}
+      - run: |
+          echo IMGSTART; base64 -w 4000 build/layout.png; echo IMGEND
