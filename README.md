@@ -21,9 +21,23 @@ The block: a three-input weighted scorer, a small multiply-accumulate (MAC) slic
 
 ![The work is done in a GitHub Codespace, checked by CI on every pull request, merged by a person, and ends in a GDSII layout file for a foundry](docs/images/flow.svg)
 
-Two kinds of cloud machine, two jobs. A **Codespace** is a workbench: a development machine opened in the browser, where a person and AI work. A **CI runner** is the checker: a fresh machine that runs the tests on every pull request and is then thrown away. Neither ships anything: the deliverable of a chip project is a file, the GDSII layout.
+Two kinds of cloud machine, two jobs. A **Codespace** is a workbench: a development machine opened in the browser, where a person and AI work. A **CI runner** is the checker: a fresh machine that runs the tests and is then thrown away. Neither ships anything: the deliverable of a chip project is a file, the GDSII layout.
 
-The Codespace is not set up yet. Until then the same steps run on a laptop.
+The green labels are **offline evals**: checks with a known right answer, run before anything is accepted. There is no online eval, because no chip is made or put into service.
+
+## Build the layout
+
+Both ways use the same pinned tool image. Neither has been tried by hand yet; CI runs that image on every change to the circuit or the flow.
+
+**Codespace** (nothing to install): on GitHub, *Code → Codespaces → Create codespace on main*, then `./scripts/layout.sh`. The 2-core machine fits within the free monthly allowance of a personal account; stop the codespace when done.
+
+**Laptop with Docker** (no cloud allowance used; remove the image to uninstall):
+
+```sh
+docker run --rm -v "$PWD:/work" -w /work openroad/orfs@sha256:978a53fc1d3300e52a70d47c0a35d6d1a8f5d65cc5c7c8feedc79d92e1d19b21 ./scripts/layout.sh
+```
+
+The layout and reports land in `build/pnr/`. In CI they are kept as the `layout` artifact of the [Layout workflow](.github/workflows/layout.yml).
 
 ## Status
 
@@ -33,10 +47,10 @@ The Codespace is not set up yet. Until then the same steps run on a laptop.
 | 2. Number format and interface | Proposed, awaiting sign-off ([spec](domain/spec.md)) |
 | 3. Software reference and test vectors | Done |
 | 4. RTL baseline and functional simulation | Done |
-| 5. Synthesis to SKY130 cells | Done: 877 cells, 7,709 µm² (before place and route) |
-| 6. Place and route, timing (OpenROAD) | Not started |
+| 5. Synthesis to SKY130 cells | Done: 877 cells, 7,709 µm² (quick estimate, `make area`) |
+| 6. Place and route, timing (OpenROAD) | Done in CI: 7,386 µm² placed, 50 MHz target met, 0 routing violations |
 | 7. AI-proposed variant and comparison | Not started |
-| 8. GDSII and layout review | Not started |
+| 8. GDSII and layout review | GDSII built in CI; not yet reviewed |
 
 ## Run it
 

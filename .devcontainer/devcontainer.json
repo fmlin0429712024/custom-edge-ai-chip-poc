@@ -1,0 +1,5 @@
+{
+  "name": "chip-workbench",
+  "image": "openroad/orfs@sha256:978a53fc1d3300e52a70d47c0a35d6d1a8f5d65cc5c7c8feedc79d92e1d19b21",
+  "postCreateCommand": ".devcontainer/setup.sh"
+}

@@ -32,9 +32,9 @@ Multiply-then-add (**MAC**) is the operation that neural networks repeat most, w
 | R1 | The score matches the reference model bit for bit ([spec](../../domain/spec.md)) | `make test`, 20 synthetic vectors | Met |
 | R2 | A result one clock cycle after the input; back-to-back inputs allowed | `make test` | Met |
 | R3 | Built from SKY130 standard cells; area recorded | `make area` | Met: baseline recorded |
-| R4 | Meets a target clock frequency | OpenROAD timing report | Target not set |
-| R5 | Placed and routed with no design rule violations | OpenROAD reports | Not started |
-| R6 | A GDSII layout that opens in a viewer | Layout file and screenshot | Not started |
+| R4 | Meets a target clock frequency | `./scripts/layout.sh` | Met at a proposed 50 MHz |
+| R5 | Placed and routed with no design rule violations | `./scripts/layout.sh` | 0 router violations; full sign-off checks not run |
+| R6 | A GDSII layout that opens in a viewer | Layout file and screenshot | File built; not yet opened |
 
 Terms: **standard cell**, a ready-made logic gate from the chip factory's library. **Place and route**, putting the cells on the chip and wiring them. **Design rules**, the factory's limits on shapes and spacing. **GDSII**, the layout file.
 
@@ -45,7 +45,14 @@ Terms: **standard cell**, a ready-made logic gate from the chip factory's librar
 | Standard cells | 877 | `make area` |
 | Cell area | 7,708.6 µm² | `make area` |
 
-This is a synthesis figure: it leaves out wiring and empty space, so the placed layout will be larger.
+This is a quick synthesis estimate. Area depends on the tool version, so compare variants only with the pinned layout flow:
+
+| Measure (`./scripts/layout.sh`) | Value |
+|---|---|
+| Placed cell area | 7,386 µm² |
+| Die area | 17,621 µm² |
+| Setup slack at 20 ns | +10.06 ns |
+| Router rule violations | 0 |
 
 ## 6. Hypotheses
 
@@ -83,4 +90,4 @@ A **shared multiplier** (one multiplier used three times) is smaller but slower.
 ## 10. Open questions
 
 - Where do the weights come from: ports (today), registers or constants?
-- What clock frequency is the target? Set after the first place-and-route report.
+- What clock frequency is the target? 50 MHz is a relaxed first value; the report estimates about 100 MHz is possible.
