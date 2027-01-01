@@ -1,17 +1,29 @@
-name: ci
+# CI: on every PR and on main.
+name: CI
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  verify:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pytest pyyaml
       - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
-      - run: make test
+      - name: Tests
+        run: python -m pytest -q
+      - name: Simulation
+        run: make test
       - name: Vectors match the reference model
         run: git diff --exit-code vectors/
-      - run: make synth
+      - name: Synthesis
+        run: make synth

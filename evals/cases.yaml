@@ -1,0 +1,10 @@
+# Given / When / Then keeps each case readable. status: synthetic or expert-signed.
+# The bit-exact vectors live in vectors/; these are the business-level cases behind them.
+- id: E1
+  status: synthetic
+  layer: code
+  given: "moisture 100, temperature 50, crop 20 with weights 64, 32, 16"
+  when: "the scorer runs"
+  then: "the score equals the reference model"
+  expected: 65
+  tolerance: 0

@@ -1,0 +1,11 @@
+# Higher is better: at or above pass -> continue, at or below kill -> stop, in between -> pivot.
+# Judge a version on at least 3 runs. Each hypothesis also has a GitHub issue (label `hypothesis`).
+# The numbers below are proposed and await the owner's sign-off.
+hypotheses:
+  - id: H1
+    issue: 1
+    statement: Given the tests and reports, AI can propose an RTL variant that is smaller than the baseline and still bit-exact.
+    metric: share of baseline standard-cell area saved by a variant that passes every vector
+    pass: 0.20
+    kill: 0.05
+    status: "unvalidated: no evidence yet"

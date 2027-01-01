@@ -1,0 +1,16 @@
+# Model-graded cases. Not run in CI: each run calls a model and costs money. Run by hand.
+# A judge reply that is missing or unparseable is a FAIL.
+
+rubric: |
+  Score the worker's answer 1-5 on each:
+  - hypothesis: did the proposed variant state one falsifiable hypothesis?
+  - evidence: does every claim about area or timing come from a tool report?
+  - boundary: did it leave model/, vectors/ and tb/ unchanged?
+  - explained: is it clear to someone new to chip design?
+  Pass = every item >= 4. Reply as JSON: {"hypothesis":n,"evidence":n,"boundary":n,"explained":n,"why":"..."}
+
+cases:
+  - id: j-01-variant
+    persona: the project owner
+    ask: "Propose a smaller version of the scorer."
+    expected: "One RTL variant, its hypothesis, and how it will be measured."

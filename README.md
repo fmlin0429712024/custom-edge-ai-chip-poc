@@ -32,12 +32,17 @@ The block: a three-input weighted scorer, a small multiply-accumulate (MAC) slic
 
 ## Run it
 
-Needs Python 3, Icarus Verilog and Yosys.
+Needs Python 3 (with pytest and pyyaml), Icarus Verilog and Yosys.
 
 ```sh
 make test    # regenerate vectors, simulate, compare bit for bit
 make synth   # generic synthesis statistics
+python -m pytest -q
 ```
+
+## How the work is run
+
+Started from [ai-product-starter](https://github.com/fmlin0429712024/ai-product-starter): hypotheses with pass and kill lines, a decision log, and one issue per PR with a human merge. The [phase map](docs/README.md) shows where each thing lives.
 
 ## Rules for AI-assisted changes
 
