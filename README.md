@@ -2,7 +2,7 @@
 
 An AI-assisted, evidence-driven custom silicon design flow, from a product requirement to a GDSII layout, built on open-source SKY130 and OpenROAD.
 
-> **Fictional scenario for learning.** John Deere, Google and Broadcom are used as illustrative roles only. No partnership, customer relationship or product plan described here is real.
+> **Fictional scenario for learning.** The farm product, its plan and John Deere's part in it are invented. Google and Broadcom do work together on custom chips (Google's TPUs), but nothing here describes that work; their names only illustrate the roles.
 
 ## The case
 
@@ -21,12 +21,12 @@ The block: a three-input weighted scorer, a small multiply-accumulate (MAC) slic
 
 | Step | State |
 |---|---|
-| 1. Product brief | Draft ([brief](domain/brief.md)) |
+| 1. Product brief and PRD | Draft ([brief](domain/brief.md), [PRD](docs/1-inception/prd.md)) |
 | 2. Number format and interface | Proposed, awaiting sign-off ([spec](domain/spec.md)) |
 | 3. Software reference and test vectors | Done |
 | 4. RTL baseline and functional simulation | Done |
-| 5. Synthesis check | Generic gates only, no SKY130 mapping yet |
-| 6. Place and route, timing, area (OpenROAD) | Not started |
+| 5. Synthesis to SKY130 cells | Done: 877 cells, 7,709 µm² (before place and route) |
+| 6. Place and route, timing (OpenROAD) | Not started |
 | 7. AI-proposed variant and comparison | Not started |
 | 8. GDSII and layout review | Not started |
 
@@ -37,6 +37,7 @@ Needs Python 3 (with pytest and pyyaml), Icarus Verilog and Yosys.
 ```sh
 make test    # regenerate vectors, simulate, compare bit for bit
 make synth   # generic synthesis statistics
+make area    # SKY130 cell count and area (downloads the cell library once)
 python -m pytest -q
 ```
 

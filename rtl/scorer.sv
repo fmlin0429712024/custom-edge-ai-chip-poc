@@ -1,4 +1,4 @@
-// Baseline: three parallel multipliers, one registered output. See docs/spec.md.
+// Baseline: three parallel multipliers, one registered output. See domain/spec.md.
 module scorer (
     input  logic              clk,
     input  logic              rst_n,
