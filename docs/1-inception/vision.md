@@ -1,7 +1,7 @@
 # Vision
 
 ## What this is
-A small, complete walk from a product need to a chip layout, run with the same two loops as any other product: measure the idea, then build it reliably. The case is a fictional offline farm machine; the block is a weighted scorer. Full detail in the [brief](../brief.md).
+A small, complete walk from a product need to a chip layout, run with the same two loops as any other product: measure the idea, then build it reliably. The case is a fictional offline farm machine; the block is a weighted scorer. Full detail in the [brief](../../domain/brief.md).
 
 ## The idea in one line
 **AI proposes chip design changes; tools and a person decide.**

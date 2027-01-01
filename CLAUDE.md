@@ -1,6 +1,6 @@
 # Notes for AI assistants working on this repo
 
-Start with `docs/1-inception/vision.md`, then `docs/brief.md` (what and why) and `docs/spec.md` (exact behaviour). The phase map is in `docs/README.md`. `README.md` holds the current status; update it when a step changes.
+Start with `docs/1-inception/vision.md`, then `domain/brief.md` (what and why) and `domain/spec.md` (exact behaviour). The phase map is in `docs/README.md`. `docs/` is how we work; `domain/` is what this project is about. `README.md` holds the current status; update it when a step changes.
 
 This repo was started from [ai-product-starter](https://github.com/fmlin0429712024/ai-product-starter).
 
@@ -26,7 +26,7 @@ This repo was started from [ai-product-starter](https://github.com/fmlin04297120
 - A change to `rtl/` must not also change `model/`, `vectors/` or `tb/`.
 
 ## Next steps
-1. Owner signs off `docs/spec.md` and hypothesis H1.
+1. Owner signs off `domain/spec.md` and hypothesis H1.
 2. Open the H1 issue from the Hypothesis template.
 3. Add a repeatable SKY130 + OpenROAD (or OpenLane) flow and record the baseline area and timing.
 4. Propose the first variant with one stated hypothesis.

@@ -1,4 +1,4 @@
-"""Reference model for the weighted scorer. See docs/spec.md."""
+"""Reference model for the weighted scorer. See domain/spec.md."""
 import random
 from pathlib import Path
 

@@ -21,8 +21,8 @@ The block: a three-input weighted scorer, a small multiply-accumulate (MAC) slic
 
 | Step | State |
 |---|---|
-| 1. Product brief | Draft ([brief](docs/brief.md)) |
-| 2. Number format and interface | Proposed, awaiting sign-off ([spec](docs/spec.md)) |
+| 1. Product brief | Draft ([brief](domain/brief.md)) |
+| 2. Number format and interface | Proposed, awaiting sign-off ([spec](domain/spec.md)) |
 | 3. Software reference and test vectors | Done |
 | 4. RTL baseline and functional simulation | Done |
 | 5. Synthesis check | Generic gates only, no SKY130 mapping yet |
