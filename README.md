@@ -27,15 +27,19 @@ The green labels are **offline evals**: checks with a known right answer, run be
 
 ## Build the layout
 
-Both ways use the same pinned tool image. Neither has been tried by hand yet; CI runs that image on every change to the circuit or the flow.
+Both ways use the same pinned tool image, and CI runs it on every change to the circuit or the flow. The Codespace has been run by hand; the laptop way has not yet.
 
-**Codespace** (nothing to install): on GitHub, *Code → Codespaces → Create codespace on main*, then `./scripts/layout.sh`. The 2-core machine fits within the free monthly allowance of a personal account; stop the codespace when done.
+**Codespace** (nothing to install): on GitHub, *Code → Codespaces → Create codespace on main*, then `./scripts/layout.sh`. To see the result, run `./scripts/picture.py` and open `build/layout.png`. The 2-core machine fits within the free monthly allowance of a personal account; stop the codespace when done.
 
 **Laptop with Docker** (no cloud allowance used; remove the image to uninstall):
 
 ```sh
 docker run --rm -v "$PWD:/work" -w /work openroad/orfs@sha256:978a53fc1d3300e52a70d47c0a35d6d1a8f5d65cc5c7c8feedc79d92e1d19b21 ./scripts/layout.sh
 ```
+
+![The finished layout of the scorer: rows of standard cells joined by coloured metal wires, with the input pins named along the edges](docs/images/layout.png)
+
+*The finished layout, drawn from the GDSII file. The rows are standard cells; each colour is one layer of the chip, such as a level of metal wiring. The names at the edges are the input and output pins.*
 
 The layout and reports land in `build/pnr/`. In CI they are kept as the `layout` artifact of the [Layout workflow](.github/workflows/layout.yml).
 
@@ -50,7 +54,7 @@ The layout and reports land in `build/pnr/`. In CI they are kept as the `layout`
 | 5. Synthesis to SKY130 cells | Done: 877 cells, 7,709 µm² (quick estimate, `make area`) |
 | 6. Place and route, timing (OpenROAD) | Done in CI: 7,386 µm² placed, 50 MHz target met, 0 routing violations |
 | 7. AI-proposed variant and comparison | Not started |
-| 8. GDSII and layout review | GDSII built in CI; not yet reviewed |
+| 8. GDSII and layout review | GDSII built in CI and in a Codespace, and [drawn](docs/images/layout.png); full sign-off checks not run |
 
 ## Run it
 

@@ -34,7 +34,7 @@ Multiply-then-add (**MAC**) is the operation that neural networks repeat most, w
 | R3 | Built from SKY130 standard cells; area recorded | `make area` | Met: baseline recorded |
 | R4 | Meets a target clock frequency | `./scripts/layout.sh` | Met at a proposed 50 MHz |
 | R5 | Placed and routed with no design rule violations | `./scripts/layout.sh` | 0 router violations; full sign-off checks not run |
-| R6 | A GDSII layout that opens in a viewer | Layout file and screenshot | File built; not yet opened |
+| R6 | A GDSII layout that opens in a viewer | Layout file and screenshot | Met: [picture](../images/layout.png) drawn with KLayout |
 
 Terms: **standard cell**, a ready-made logic gate from the chip factory's library. **Place and route**, putting the cells on the chip and wiring them. **Design rules**, the factory's limits on shapes and spacing. **GDSII**, the layout file.
 

@@ -29,9 +29,8 @@ This is an AI PDLC project; the chip is the test case. Keep the project document
 - A change to `rtl/` must not also change `model/`, `vectors/` or `tb/`.
 
 ## Next steps
-1. Owner reviews the PRD, the spec and the clock target, and runs the layout once (Codespace or Docker).
-2. Look at the GDSII in a layout viewer and keep a screenshot.
-3. Record the H1 decision in `docs/decisions.md`.
-4. Propose the first variant with one stated hypothesis (H2).
+1. Owner reviews the PRD, the spec and the clock target.
+2. Record the H1 decision in `docs/decisions.md`.
+3. Propose the first variant with one stated hypothesis (H2).
 
 Keep it free: no paid cloud resources. A Codespace or local Docker is enough.
