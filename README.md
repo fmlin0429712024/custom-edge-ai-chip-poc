@@ -17,6 +17,14 @@ A machine on a remote farm is asked *"which field needs attention today?"* and c
 
 The block: a three-input weighted scorer, a small multiply-accumulate (MAC) slice. It is not a full model or a full accelerator.
 
+## How it is built
+
+![The work is done in a GitHub Codespace, checked by CI on every pull request, merged by a person, and ends in a GDSII layout file for a foundry](docs/images/flow.svg)
+
+Two kinds of cloud machine, two jobs. A **Codespace** is a workbench: a development machine opened in the browser, where a person and AI work. A **CI runner** is the checker: a fresh machine that runs the tests on every pull request and is then thrown away. Neither ships anything: the deliverable of a chip project is a file, the GDSII layout.
+
+The Codespace is not set up yet. Until then the same steps run on a laptop.
+
 ## Status
 
 | Step | State |
