@@ -2,7 +2,7 @@
 name: Layout
 on:
   pull_request:
-    paths: [rtl/**, pnr/**, scripts/layout.sh, .devcontainer/**, .github/workflows/layout.yml]
+    paths: [rtl/**, pnr/**, scripts/layout.sh, scripts/picture.py, .devcontainer/**, .github/workflows/layout.yml]
   workflow_dispatch:
 
 permissions:
@@ -17,8 +17,8 @@ jobs:
       - name: Set up the workbench image, run every check, then RTL to GDSII
         run: >
           docker run --rm -v "$PWD:/work" -w /work openroad/orfs@sha256:978a53fc1d3300e52a70d47c0a35d6d1a8f5d65cc5c7c8feedc79d92e1d19b21
-          bash -c ".devcontainer/setup.sh && /usr/bin/python3 -m pytest -q && make test && make area && ./scripts/layout.sh"
+          bash -c ".devcontainer/setup.sh && /usr/bin/python3 -m pytest -q && make test && make area && ./scripts/layout.sh && ./scripts/picture.py"
       - name: Keep the layout and reports
         if: always()
         uses: actions/upload-artifact@v4
-        with: {name: layout, path: build/pnr}
+        with: {name: layout, path: build}
