@@ -1,0 +1,60 @@
+# Custom Edge AI Chip PoC
+
+An AI-assisted, evidence-driven custom silicon design flow, from a product requirement to a GDSII layout, built on open-source SKY130 and OpenROAD.
+
+> **Fictional scenario for learning.** John Deere, Google and Broadcom are used as illustrative roles only. No partnership, customer relationship or product plan described here is real.
+
+## The case
+
+A machine on a remote farm is asked *"which field needs attention today?"* and cannot rely on the network. The product question becomes a model, the model's repeated arithmetic becomes a hardware block, and the block becomes a layout.
+
+| Role (fictional) | Job |
+|---|---|
+| John Deere | States the offline product need |
+| Google | Turns it into model and system requirements: the chip brief |
+| Broadcom | Designs and implements the custom silicon |
+| Foundry | Manufactures from the final layout (out of scope here) |
+
+The block: a three-input weighted scorer, a small multiply-accumulate (MAC) slice. It is not a full model or a full accelerator.
+
+## Status
+
+| Step | State |
+|---|---|
+| 1. Product brief | Draft ([Chinese](docs/brief.zh.md)) |
+| 2. Number format and interface | Proposed, awaiting sign-off ([spec](docs/spec.md)) |
+| 3. Software reference and test vectors | Done |
+| 4. RTL baseline and functional simulation | Done |
+| 5. Synthesis check | Generic gates only, no SKY130 mapping yet |
+| 6. Place and route, timing, area (OpenROAD) | Not started |
+| 7. AI-proposed variant and comparison | Not started |
+| 8. GDSII and layout review | Not started |
+
+## Run it
+
+Needs Python 3, Icarus Verilog and Yosys.
+
+```sh
+make test    # regenerate vectors, simulate, compare bit for bit
+make synth   # generic synthesis statistics
+```
+
+## Rules for AI-assisted changes
+
+1. AI proposes a variant with a stated hypothesis; tool output is the only evidence.
+2. A change to `rtl/` must not also change `model/`, `vectors/` or `tb/`. The judge is not edited by the contestant.
+3. Every candidate passes the same tests before area or speed is compared.
+4. A person picks the winner and records why. Failed candidates are kept.
+
+## Glossary
+
+| Term | Plain meaning |
+|---|---|
+| RTL | Code that describes a circuit: what is computed and when |
+| Testbench | Test code that drives the circuit and checks its answers |
+| Synthesis | Turning RTL into logic gates |
+| Place and route | Placing the gates on the chip and wiring them |
+| Timing | Whether signals arrive within one clock cycle |
+| PDK | A foundry's rules and cell library (here SKY130, 130 nm) |
+| GDSII | The layout geometry file handed to a foundry |
+| Tape-out | Committing the final design to manufacturing |
