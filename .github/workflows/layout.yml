@@ -14,8 +14,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: RTL to GDSII
-        run: docker run --rm -v "$PWD:/work" openroad/orfs:latest /work/scripts/layout.sh
+      - name: Set up the workbench image, run every check, then RTL to GDSII
+        run: >
+          docker run --rm -v "$PWD:/work" -w /work openroad/orfs@sha256:978a53fc1d3300e52a70d47c0a35d6d1a8f5d65cc5c7c8feedc79d92e1d19b21
+          bash -c ".devcontainer/setup.sh && /usr/bin/python3 -m pytest -q && make test && make area && ./scripts/layout.sh"
       - name: Keep the layout and reports
         if: always()
         uses: actions/upload-artifact@v4
