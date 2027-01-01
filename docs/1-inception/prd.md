@@ -6,7 +6,7 @@ Draft, not yet signed off. Fictional scenario.
 |---|---|---|
 | 1 | The story | A farm machine must answer "which field needs attention?" with no reliable network |
 | 2 | The hypotheses | Pass and kill lines in [`hypotheses.yaml`](hypotheses.yaml) |
-| 3 | The proof | 20 bit-exact vectors, all synthetic ([spec](../spec.md)) |
+| 3 | The proof | 20 bit-exact vectors, all synthetic ([spec](../../domain/spec.md)) |
 | 4 | Going live | Not applicable: an educational PoC, not for manufacturing |
 | 5 | The risks | A test weakened to pass a design (signal: `tb/` or `vectors/` changes in the same PR as `rtl/`) |
 
