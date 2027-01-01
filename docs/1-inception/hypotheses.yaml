@@ -8,7 +8,7 @@ hypotheses:
     metric: "share of 5 evidence items produced from a clean checkout: simulation, cell area, timing, place and route, GDSII"
     pass: 1.0
     kill: 0.4
-    status: "5 of 5 in CI; layout also run by the owner in a Codespace; decision not recorded yet"
+    status: "continue: 5 of 5, 2027-01-01"
   - id: H2
     issue: null  # not opened yet
     statement: Given the tests and reports, AI can propose an RTL variant that is smaller than the baseline and still bit-exact.
