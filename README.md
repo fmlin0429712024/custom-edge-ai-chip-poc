@@ -21,7 +21,7 @@ The block: a three-input weighted scorer, a small multiply-accumulate (MAC) slic
 
 | Step | State |
 |---|---|
-| 1. Product brief | Draft ([Chinese](docs/brief.zh.md)) |
+| 1. Product brief | Draft ([brief](docs/brief.md)) |
 | 2. Number format and interface | Proposed, awaiting sign-off ([spec](docs/spec.md)) |
 | 3. Software reference and test vectors | Done |
 | 4. RTL baseline and functional simulation | Done |
